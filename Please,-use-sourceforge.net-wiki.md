@@ -1,0 +1,1 @@
+For historical reasons Vrapper's wiki is hosted at [SourceForge](http://sourceforge.net/apps/trac/vrapper/).
