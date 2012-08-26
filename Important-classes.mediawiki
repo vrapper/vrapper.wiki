@@ -2,7 +2,7 @@ When you first start with Vrapper, you probably have in mind some defect to fix 
 
 While in Eclipse, I find the Ctrl+Shift+T (Open Type) key combo to be extremely useful.  This brings up a dialog where you can just type in the name of a class and it will open that file for you.  Since I use this feature so extensively, I haven't memorized the locations of these classes.  These names are unique though so you can't get them confused with a different class.  Most of the classes below are in the <tt>net.sourceforge.vrapper.core/</tt> proejct.
 
-=== Modes ===
+== Modes ==
 
 ;'''NormalMode'''
 : Most features start with <tt>NormalMode</tt>.  If there's a key to initiate some operation starting in <tt>NormalMode</tt>, the mapping should be defined here.  However, movements (e.g., Text Objects) are not defined here since they are common between a couple different modes.  Those are defined in the parent class, '''CommandBasedMode'''.
@@ -19,12 +19,12 @@ While in Eclipse, I find the Ctrl+Shift+T (Open Type) key combo to be extremely 
 ;'''CommandLineMode'''
 : The <tt>CommandLineMode</tt> is used for the command line ':' operations.  However, there isn't much to this class.  Most of the work for the command line is in parsing user input.  This command parsing is defined in '''CommandLineParser'''.
 
-=== EditorAdaptor ===
+== EditorAdaptor ==
 
 ;'''DefaultEditorAdaptor'''
 : The <tt>DefaultEditorAdaptor</tt> is the service locator of Vrapper.  An instance of this class is sent as an argument to most Modes, Commands, and Operations.  From the <tt>DefaultEditorAdaptor</tt> you can access any Service you want.  This class bridges the gap between the <tt>net.sourceforge.vrapper.core/</tt> project (vim logic) and the <tt>net.sourceforge.vrapper.eclipse/</tt> project (all Eclipse dependencies).  Most (but not all) Services utilize Eclipse packages to perform operations so they're in the <tt>eclipse</tt> project.  If you're writing a new Command and you need some piece of information, you'll typically have an instance of <tt>EditorAdaptor</tt> available and you simply need to know which Service to access.
 
-=== Services ===
+== Services ==
 The following classes are all available through an instance of the <tt>EditorAdaptor</tt>.
 
 ;'''CursorService'''
@@ -52,7 +52,7 @@ The following classes are all available through an instance of the <tt>EditorAda
 : The <tt>EditorAdaptor</tt> also provides access to two important methods, <tt>getModelContent()</tt> and <tt>getViewContent()</tt>.  ModelContent is essentially the contents of the file
 : all lines, all text, numbers of lines, numbers of characters, etc.  This is the "real" file content.  The ViewContent is similar but it contains information based on how the file is currently displayed.  For example, If any folding is active the ViewContent won't include those lines.  You typically want to use ModelContent unless you have a specific need to access the lines as the user currently sees them.
 
-=== Eclipse Specific ===
+== Eclipse Specific ==
 The following classes are in the <tt>net.sourceforge.vrapper.eclipse</tt> project.
 
 ;'''EclipseSpecificStateProvider'''
@@ -61,7 +61,7 @@ The following classes are in the <tt>net.sourceforge.vrapper.eclipse</tt> projec
 ;'''VrapperPlugin'''
 : This is the starting point to the plugin.  This is where we setup listeners with Eclipse and toggle Vrapper.
 
-=== Miscellaneous ===
+== Miscellaneous ==
 Here are a couple non-obvious nuances of the Vrapper implementation.  At least, they weren't obvious to me when I first jumped into the code.
 
 ;'''ModeSwitchHint'''
