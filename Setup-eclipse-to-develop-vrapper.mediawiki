@@ -1,3 +1,4 @@
+'''THIS PAGE NEEDS TO BE UPDATED''' (plus I need to fix the images)
 
 This page describes the steps necessary for setting up your own environment for Vrapper development.  It assumes you already have a GitHub account and that you've forked the Vrapper repository.  Also, I'm not going to describe how to actually push code to GitHub.  This is partially because there are plenty of tutorials online for doing this but also because I don't really know the right way to do it and I don't think I've been using eGit correctly.  I'd rather not explain my ignorant way of using eGit.
 
