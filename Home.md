@@ -1,7 +1,7 @@
 These pages were created to (hopefully) help other people contribute code to Vrapper.  I migrated them from our old Trac Wiki so some of the formatting might not be quite right.
 
 * [[Setup Eclipse to Develop Vrapper]]
-* [[Important Classes]]
+* [[Important Classes in Vrapper]]
 * [[Projects in the Code]]
 * [[Getting Started]]
 * [[Prepare for a new Release]]
