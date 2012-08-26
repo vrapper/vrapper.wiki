@@ -1,0 +1,92 @@
+== What are all these Eclipse Projects in the code? ==
+
+When you checkout the code from our <tt>GitHub</tt> repository you'll get a list of folders.  They are:
+<pre>
+misc/
+net.sourceforge.vrapper.core.tests/
+net.sourceforge.vrapper.core/
+net.sourceforge.vrapper.eclipse.cdt.feature/
+net.sourceforge.vrapper.eclipse.cdt/
+net.sourceforge.vrapper.eclipse.jdt.feature/
+net.sourceforge.vrapper.eclipse.jdt/
+net.sourceforge.vrapper.eclipse.tests/
+net.sourceforge.vrapper.eclipse/
+net.sourceforge.vrapper.plugin.surround.core/
+net.sourceforge.vrapper.plugin.surround.eclipse/
+net.sourceforge.vrapper.plugin.surround.feature/
+vrapper-stable-feature/
+vrapper-stable-update-site/
+vrapper-unstable-feature/
+vrapper-unstable-update-site/
+website/
+</pre>
+
+
+Most of these folders are Eclipse projects (they have a .project file).  This may seem overwhelming when you first checkout the code but you can ignore most of these projects.  I'll describe each project in a logical order rather than an alphabetical one.
+
+'''TL;DR:''' ''net.sourceforge.vrapper.core/ and net.sourceforge.vrapper.eclipse/ are most likely the only projects you care about.''
+
+
+==== Vrapper Plugin ====
+;'''net.sourceforge.vrapper.core/'''
+: This project contains all of the Vim logic.  If you want to fix a defect or implement a new vim command you'll probably want to focus your efforts on this project.  It defines word boundaries, cursor movements, commands, etc.  This is strictly Vim logic, it has nothing to do with Eclipse.<br>'''Nothing in this project should have a dependency on Eclipse libraries.'''
+
+;'''net.sourceforge.vrapper.core.tests/'''
+: JUnit tests for the code in <tt>net.sourceforge.vrapper.core/</tt>.  Please keep these tests up to date as you fix defects or introduce new features.  We use Mockito to help create mock objects for our unit tests.
+
+;'''net.sourceforge.vrapper.eclipse/'''
+: This project contains all interactions with Eclipse.  If you want to perform some operation that requires an Eclipse library, it belongs here.  This is where we tell Eclipse to enable/disable a feature or modify the viewport in some way.  If you have a vim command that needs to send a message to Eclipse, use the <tt>EditorAdaptor</tt> interface in <tt>net.sourceforge.vrapper.vim</tt> (project <tt>net.sourceforge.vrapper.core</tt>).  It has a default implementation <tt>DefaultEditorAdaptor</tt> in the same package.  Those classes provide accessors to services in Eclipse.  This separation of Vim logic and Eclipse libraries would enable us to swap out Eclipse with another IDE if we ever felt the need.
+
+;'''net.sourceforge.vrapper.eclipse.tests/'''
+: This project would contain tests for the code in <tt>net.sourceforge.vrapper.eclipse/</tt>.  It is currently empty.  This should be an Eclipse RCP plug-in test project.
+
+==== JDT Extensions Plugin ====
+;'''net.sourceforge.vrapper.eclipse.jdt/'''
+: This project contains code specific to Eclipse's JDT (Java Development Tools) library.  That is, this project enables Java-specific operations.  All of the code in <tt>net.sourceforge.vrapper.core/</tt> treats text as basic text, not programming languages.  It is completely programming language agnostic.  This project allows you to enable Vim commands that treat text as code.  For example, this project provides a 'toggle comment' command (gc<movement>), go-to declaration (CTRL-]), and auto-indent (=<movement>).<br>'''This project is released as a separate add-on to Vrapper, "Vrapper - JDT Extensions (Optional)"'''
+
+;'''net.sourceforge.vrapper.eclipse.jdt.feature/'''
+: This project simply provides files for generating the JDT Extensions plugin for Eclipse (project <tt>net.sourceforge.vrapper.eclipse.jdt</tt>).  It is used when building a new version of the plugin and should not be modified except to roll version numbers in preparation for a new release.
+
+==== CDT Extensions Plugin ====
+;'''net.sourceforge.vrapper.eclipse.cdt/'''
+: Similar to <tt>net.sourceforge.vrapper.eclipse.jdt/</tt>, this project contains code specific to Eclipse's CDT (C/C++ Development Tools) library.  That is, this project enables C/C++-specific operations.  All of the code in <tt>net.sourceforge.vrapper.core/</tt> treats text as basic text, not programming languages.  It is completely programming language agnostic.  This project allows you to enable Vim commands that treat text as code.  For example, this project provides a 'toggle comment' command (gc<movement>), go-to declaration (CTRL-]), and auto-indent (=<movement>).<br>'''This project is released as a separate add-on to Vrapper, "Vrapper - CDT Extensions (Optional)"'''
+
+;'''net.sourceforge.vrapper.eclipse.cdt.feature/'''
+: Similar to <tt>net.sourceforge.vrapper.eclipse.jdt.feature/</tt>, this project simply provides files for generating the CDT Extensions plugin for Eclipse (project <tt>net.sourceforge.vrapper.eclipse.cdt</tt>).  It is used when building a new version of the plugin and should not be modified except to roll version numbers in preparation for a new release.
+
+
+==== Surround.vim Plugin ====
+;'''net.sourceforge.vrapper.plugin.surround.core/'''
+: This project is a port of a Vim-script on [http://www.vim.org Vim.org].  The Vim-script is called Surround.vim and you can see its explanation [http://www.vim.org/scripts/script.php?script_id=1697 here].  This project contains the Vim-logic part of Surround.  Think of it as equivalent to <tt>net.sourceforge.vrapper.core/</tt> in that sense.  Basically, this plugin provides the ability to quickly modify the characters surrounding text such as ' ', " ", { }, [ ], ( ).<br>'''This project is released as a separate add-on to Vrapper, "Vrapper - Surround Plugin (Optional)"'''
+
+;'''net.sourceforge.vrapper.plugin.surround.eclipse/'''
+: This project is the Eclipse-dependent side of the Surround Plugin referenced in project <tt>net.sourceforge.vrapper.plugin.surround.core</tt>.  Think of it as equivalent to <tt>net.sourceforge.vrapper.eclipse</tt>.
+
+;'''net.sourceforge.vrapper.plugin.surround.feature/'''
+: Similar to the JDT and CDT 'feature' projects, this project simply provides files for generating the Surround plugin for Eclipse (project <tt>net.sourceforge.vrapper.plugin.surround.core</tt>).  It is used when building a new version of the plugin and should not be modified except to roll version numbers in preparation for a new release.
+
+
+==== Miscellaneous ====
+
+
+;'''vrapper-stable-update-site/'''
+: This project contains the Eclipse-specific file for generating our '''stable''' Eclipse Update Site.  It should not be modified except when updating the files delivered on the '''stable''' update site.
+
+;'''vrapper-unstable-update-site/'''
+: This project contains the Eclipse-specific file for generating our '''unstable''' Eclipse Update Site.  It should not be modified except when updating the files delivered on the '''unstable''' update site.
+
+;'''vrapper-stable-feature/'''
+: This directory contains the feature.xml file used when building the '''stable''' Vrapper plugin.
+
+;'''vrapper-unstable-feature/'''
+: This directory contains the feature.xml file used when building the '''unstable''' Vrapper plugin.
+
+;'''website/'''
+: A copy of the current contents of the website.  I try to keep this as up-to-date as possible but our website does not actually point to this directory.  The contents of this directory are copied onto our web server.
+
+;'''misc/'''
+: Contains a formatter.xml file for importing into Eclipse.  This is an attempt to keep the coding styles similar between all the contributors we may receive code from.
+
+
+
+{{TracNotice|{{PAGENAME}}}}
