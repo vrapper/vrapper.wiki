@@ -1,11 +1,10 @@
 
-
 This page describes the steps necessary for setting up your own environment for Vrapper development.  It assumes you already have a GitHub account and that you've forked the Vrapper repository.  Also, I'm not going to describe how to actually push code to GitHub.  This is partially because there are plenty of tutorials online for doing this but also because I don't really know the right way to do it and I don't think I've been using eGit correctly.  I'd rather not explain my ignorant way of using eGit.
 
 
 1. Download 'Eclipse for RCP and RAP Developers' from http://eclipse.org/.  This version of Eclipse contains the RCP libraries for plugin development and the eGit plugin we'll be using to connect to GitHub.
 
-http://vrapper.sourceforge.net/img/setupEnv/01.png
+[http://vrapper.sourceforge.net/img/setupEnv/01.png]
 
 2. Extract Eclipse wherever you want, launch Eclipse.
 
