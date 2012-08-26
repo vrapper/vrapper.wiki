@@ -1,4 +1,3 @@
-== How to release a new version of Vrapper ==
 This page documents the steps I have to take to release a new version of Vrapper.  This is more of a reminder for myself, I don't expect these steps to be useful for anyone else.  You need admin rights to perform most of these steps anyway.
 
 {| border=1 class="simple"
