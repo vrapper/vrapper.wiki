@@ -36,48 +36,45 @@ This page describes the steps necessary for setting up your own environment for 
 
 [http://vrapper.sourceforge.net/img/setupEnv/10.png] 
 
-10. You should now have all the code checked out, with lots of errors about bundles not being resolved.  This is because they're depending on libraries you don't have installed (Aptana and CDT).
+10. You should now have all the code checked out, with lots of errors about bundles not being resolved.  This is because they're depending on libraries you don't have installed.
 
 [http://vrapper.sourceforge.net/img/setupEnv/11.png] 
 
-11. Close the aptana projects, they're broken so we don't care.
-
-12. If you want to work on the CDT plugin, install the CDT package.  Otherwise, close the CDT projects as well.
+11. If you want to work on the CDT plugin, install the CDT package.  Otherwise, close the CDT projects as well.
 
 [http://vrapper.sourceforge.net/img/setupEnv/12.png] 
 
-13. There are still errors in <tt>net.sourceforge.vrapper.core.tests</tt>.  This is because we're missing Mockito.  Download <tt>mockito-all-1.9.0.jar</tt> from http://code.google.com/p/mockito/.
+12. There are still errors in <tt>net.sourceforge.vrapper.core.tests</tt>.  This is because we're missing Mockito.  Download <tt>mockito-all-1.9.0.jar</tt> from http://code.google.com/p/mockito/.
 
-14. Go to Preferences -> Java -> Build Path -> User Libraries.  Click "New..." and enter "Mockito".  Select Mockito and click "Add JARs...".  Select the mockito jar file you just downloaded.
+13. Go to Preferences -> Java -> Build Path -> User Libraries.  Click "New..." and enter "Mockito".  Select Mockito and click "Add JARs...".  Select the mockito jar file you just downloaded.
 
 [http://vrapper.sourceforge.net/img/setupEnv/13.png] 
 
-15.  All errors should now be gone!
+14.  All errors should now be gone!
 
 [http://vrapper.sourceforge.net/img/setupEnv/14.png] 
 
-16. Open a file in the <tt>net.sourceforge.vrapper.core</tt> project (like <tt>NormalMode.java</tt>)
+15. Open a file in the <tt>net.sourceforge.vrapper.core</tt> project (like <tt>NormalMode.java</tt>)
 
 [http://vrapper.sourceforge.net/img/setupEnv/15.png] 
 
-17. Click the 'Run' button.
+16. Click the 'Run' button.
 
 [http://vrapper.sourceforge.net/img/setupEnv/16.png] 
 
-18. Select "Eclipse Application" in the resulting dialog.
+17. Select "Eclipse Application" in the resulting dialog.
 
 [http://vrapper.sourceforge.net/img/setupEnv/17.png] 
 
-19. This will launch a new instance of Eclipse.  This new instance is running your version of the vrapper plugin.
+18. This will launch a new instance of Eclipse.  This new instance is running your version of the vrapper plugin.
 
 [http://vrapper.sourceforge.net/img/setupEnv/18.png] 
 
-20. In this running version of eclipse, create a new project with a new file.  This is typically how I test vrapper features I'm working on.
+19. In this running version of eclipse, create a new project with a new file.  This is typically how I test vrapper features I'm working on.
 
 [http://vrapper.sourceforge.net/img/setupEnv/19.png] 
 
-21. You can now play with the code and test your changes!
-
+20. You can now play with the code and test your changes!
 
 
 {{TracNotice|{{PAGENAME}}}}
