@@ -1,0 +1,80 @@
+
+
+
+== Important Classes in Vrapper ==
+
+When you first start with Vrapper, you probably have in mind some defect to fix or new feature to implement.  That's all well and good, but how do you know where in the code that fix or feature belongs?  The [[Projects| Projects]] page tells you which project to focus on, but not which classes.  Here is a random list of classes which I typically start with when trying to trace through the code.
+
+While in Eclipse, I find the Ctrl+Shift+T (Open Type) key combo to be extremely useful.  This brings up a dialog where you can just type in the name of a class and it will open that file for you.  Since I use this feature so extensively, I haven't memorized the locations of these classes.  These names are unique though so you can't get them confused with a different class.  Most of the classes below are in the <tt>net.sourceforge.vrapper.core/</tt> proejct.
+
+=== Modes ===
+
+;'''NormalMode'''
+: Most features start with <tt>NormalMode</tt>.  If there's a key to initiate some operation starting in <tt>NormalMode</tt>, the mapping should be defined here.  However, movements (e.g., Text Objects) are not defined here since they are common between a couple different modes.  Those are defined in the parent class, '''CommandBasedMode'''.
+
+
+;'''CommandBasedMode'''
+: A parent class to both <tt>NormalMode</tt> and the visual modes.  This is where most movements are defined.  For example, 'w', 'e', 'h', '}', etc.  This is an abstract class so it doesn't actually perform any operations, it lets the child classes handle them.
+
+
+;'''AbstractVisualMode'''
+: While there is a '''VisualMode''' and '''LinewiseVisualMode''', most visual operations are valid for both.  For this reason, most visual operations are defined in their common parent class, '''AbstractVisualMode'''.  This class is a child of '''CommandBasedMode''' so it inherits all movements defined there.
+
+
+;'''CommandLineMode'''
+: The <tt>CommandLineMode</tt> is used for the command line ':' operations.  However, there isn't much to this class.  Most of the work for the command line is in parsing user input.  This command parsing is defined in '''CommandLineParser'''.
+
+=== EditorAdaptor ===
+
+;'''DefaultEditorAdaptor'''
+: The <tt>DefaultEditorAdaptor</tt> is the service locator of Vrapper.  An instance of this class is sent as an argument to most Modes, Commands, and Operations.  From the <tt>DefaultEditorAdaptor</tt> you can access any Service you want.  This class bridges the gap between the <tt>net.sourceforge.vrapper.core/</tt> project (vim logic) and the <tt>net.sourceforge.vrapper.eclipse/</tt> project (all Eclipse dependencies).  Most (but not all) Services utilize Eclipse packages to perform operations so they're in the <tt>eclipse</tt> project.  If you're writing a new Command and you need some piece of information, you'll typically have an instance of <tt>EditorAdaptor</tt> available and you simply need to know which Service to access.
+
+=== Services ===
+The following classes are all available through an instance of the <tt>EditorAdaptor</tt>.
+
+;'''CursorService'''
+: Find (and set) the location of the cursor on the page.  getPosition() returns the current cursor position.
+
+;'''FileService'''
+: Save operations.  Vrapper doesn't do much else with files.
+
+;'''ViewportService'''
+: Access to some of Eclipse's <tt>ITextViewer</tt> functions.  I doubt too many features will need this service.
+
+;'''HistoryService'''
+: Controls the undo/redo operations.  If you want a set of operations to be undone with a single 'u', you'll need to beginCompoundChange() then endCompoundChange().
+
+;'''SearchAndReplaceService'''
+: Find a string within the file or replace a string within the file.  This class also performs the search highlighting.
+
+;'''UserInterfaceService'''
+: Provides access to the information area at the bottom of Eclipse.  This is used for info messages, error messages, current mode display, etc.
+
+;'''RegisterManager'''
+: Stores all register contents (like <tt>'<a-z></tt>).  Some registers are set by operations, such as last edit, last insertion, and last search.  This class also tracks a couple other "last" operations not associated with registers; such as last substitution, last selection, and last find motion.
+
+;'''TextContent'''
+: The <tt>EditorAdaptor</tt> also provides access to two important methods, <tt>getModelContent()</tt> and <tt>getViewContent()</tt>.  ModelContent is essentially the contents of the file
+: all lines, all text, numbers of lines, numbers of characters, etc.  This is the "real" file content.  The ViewContent is similar but it contains information based on how the file is currently displayed.  For example, If any folding is active the ViewContent won't include those lines.  You typically want to use ModelContent unless you have a specific need to access the lines as the user currently sees them.
+
+=== Eclipse Specific ===
+The following classes are in the <tt>net.sourceforge.vrapper.eclipse</tt> project.
+
+;'''EclipseSpecificStateProvider'''
+: Each of the Modes defined above were written by the Vrapper team to mimic Vim behavior.  Luckily, there are also a few Eclipse operations which are very similar to some of Vim's behaviors.  The <tt>EclipseSpecificStateProvider</tt> provides mappings to those Eclipse operations based on which Mode they should be available.
+
+;'''VrapperPlugin'''
+: This is the starting point to the plugin.  This is where we setup listeners with Eclipse and toggle Vrapper.
+
+=== Miscellaneous ===
+Here are a couple non-obvious nuances of the Vrapper implementation.  At least, they weren't obvious to me when I first jumped into the code.
+
+;'''ModeSwitchHint'''
+: <tt>ModeSwitchHints</tt> are used as "hints" when you "switch modes" (clever name, huh?).  Sometimes, when moving from VisualMode to CommandLineMode or from NormalMode to SearchMode, you need to send some state or settings along with the mode change.  We send <tt>ModeSwitchHints</tt> for this purpose.  Sometimes these <tt>ModeSwitchHints</tt> are simply treated as booleans, sometimes they include content with them.  If you ever need to transition to a different mode but you need that mode to have information about what you're doing, simply create a new <tt>ModeSwitchHint</tt> and check for it in the receiving Mode's <tt>enterMode</tt> method.
+
+;'''Repetition'''
+: This wasn't obvious to me at first.  All Commands and Operations have a method called <tt>repetition()</tt>.  This method returns an instance of either a Command or Operation depending on the parent class' type.  Whatever object you return from this method is what will be used for the '.' repeat operation.  Sometimes you can just return a new instance of your Command; sometimes you just want to return <tt>this</tt>.  Returning <tt>null</tt> from this method means that the operation cannot be repeated by the '.' command.
+
+
+
+{{TracNotice|{{PAGENAME}}}}
