@@ -1,5 +1,4 @@
 
-
 == Introduction ==
 Big part of Vrapper's design was inspired by [http://www.haskell.org/haskellwiki/Yi Yi] - a text editor written in [http://www.haskell.org/ Haskell]. Because of that, there is quite huge (as for a Java code) emphasis put on immutability and composition.
 
@@ -113,15 +112,20 @@ Add new test case
 </pre>
 
 Code reads as follows:
+
 The editor contains text:
+
 This is '''w'''ay too cool!
 
 with the cursor is on the letter '''w'''.
+
 We call command <tt>new FooCommand(new BarMotion("baz"))</tt>.
+
 When it's done, editor contains:
+
 This is '''m'''assively cool!
 
-with the cursor on the letter '''<tt>m</tt>'''.
+with the cursor on the letter '''m'''.
 
 Instead of crating command in your test
 you can specify key sequence that can yield your command using <tt>forKeySeq</tt>
