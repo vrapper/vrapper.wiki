@@ -4,4 +4,4 @@ These pages were created to (hopefully) help other people contribute code to Vra
 * [[Important Classes in Vrapper]]
 * [[Projects in the Code]]
 * [[Getting Started]]
-* [[Prepare for a new Release]]
+* [[Prepare for a new Vrapper Release]]
