@@ -1,0 +1,154 @@
+
+
+== Introduction ==
+Big part of Vrapper's design was inspired by [http://www.haskell.org/haskellwiki/Yi Yi] - a text editor written in [http://www.haskell.org/ Haskell]. Because of that, there is quite huge (as for a Java code) emphasis put on immutability and composition.
+
+== Overview ==
+
+=== Modes, States and Transitions ===
+Modes are the heart of Vim and Vrapper implements quite a few of them.
+Let's concentrate on normal mode and visual modes - they all extend
+[https://sourceforge.net/apps/trac/vrapper/browser/trunk/net.sourceforge.vrapper.core/src/net/sourceforge/vrapper/vim/modes/CommandBasedMode.java CommandBasedMode].
+<tt>CommandBasedMode</tt> parses incoming keys by using keyboard
+map.
+
+Keyboard map consists of [https://sourceforge.net/apps/trac/vrapper/browser/trunk/net.sourceforge.vrapper.core/src/net/sourceforge/vrapper/keymap/State.java States]
+and [https://sourceforge.net/apps/trac/vrapper/browser/trunk/net.sourceforge.vrapper.core/src/net/sourceforge/vrapper/keymap/Transition.java Transitions].
+Each time a key is pressed you move to next state via transition. When there is a command associated with transition - it's executed.
+If there is no next state you return to mode's initial state.
+
+Of course, this is simplification. States and transitions aren't just dumb data holders - they are full blown Java objects
+so they can do a lot more. For example, commands' counts are handled using <tt>CountingState</tt>.
+
+=== Commands, Motions, TextObjects, TextOperations, MotionCommands ===
+Commands are what modes execute. You can have "move to beginning of the next word" command ('w'), uppercase
+everything inside these parentheses ('gUip'), execute JDT's rename refactoring ('gR'), delete three characters ('3x'), etc.
+
+==== How cammands are composed? 'de' - a case study ====
+There are few commands that just do one thing.
+Usually command is composed, for example 'de' command ("delete to the end of line")
+is an instance of <tt>TextOperationOnTextObjectCommand</tt> that executes text operation (<tt>DeleteOperation</tt>)
+on text object that can be described as "from the cursor to where 'e' motion would take us".
+This is <tt>MotionTextObject</tt> that encomposes <tt>MoveWordEndRight</tt> motion.
+
+<pre>
+    TextOperationOnTextObjectCommand
+        DeleteOperation
+        MotionTextObject
+            MoveWordEndRight
+</pre>
+
+<tt>MotionTextObject</tt> is described by one motion. There are other - <tt>MotionPairTextObject</tt> (like 'ip' - inside parentheses)
+which takes two motions. Selection is an <tt>TextObject</tt> as well.
+
+==== What is what, again? ====
+
+*<tt>Commands</tt> - they do something, they have side effects
+*<tt>TextObjects</tt> - they describe an amount of text
+*<tt>Motions</tt> - they show you where to move the cursor (but they don't do it, <tt>MotionCommand</tt> does)
+*<tt>TextOperations</tt> - they do something to text (change, delete, yank, uppercase)
+
+=== States and Transitions once again ===
+Not all keyboard maps return <tt>Commands</tt>, some return <tt>Motions</tt>, other do return <tt>TextObjects</tt>.
+There is <tt>ConvertingState</tt> that can take a function (eg. one that turns <tt>Motion</tt> into <tt>MotionPairTextObject</tt>),
+State that returns <tt>Motions</tt> and you have a state that translates keystroke into <tt>TextObjects</tt>.
+
+As you can see, one can easily compose states. They go not only into parent-child relationship
+(as in previous example), but can also be siblings - you can create state that is an union of two states.
+
+This gives us the ease of declaratively describing Vim behaviour and it allows us to make Vrapper more extensible.
+Vrapper Java editor modes' initial states are unions of standard Vim behaviour and Java-only bonus.
+
+== Setting up your environment ==
+=== Formatter ===
+There are formatting settings in trunk/misc/formatter.xml. You can set it
+globally for workspace (Preferences -> Java -> Code Style -> Formatter ->
+Import) or set it per-project.
+
+=== Mockito ===
+Wrapper uses excellent Mockito library to create mocks in our tests. Go to http://www.mockito.org and get
+mockito-all-1.7.jar. Go (Preferences -> Java -> Build Path -> User Libraries) create new
+library, call it 'Mockito' and add it jar file you've just downloaded.
+
+=== JUnit stack traces ===
+Go (Preferences -> Java -> JUnit) and add two filters:
+<tt>net.sourceforge.vrapper.core.tests.cases.NormalModeTests.checkCommand</tt>
+,
+<tt>net.sourceforge.vrapper.core.tests.cases.VisualModeTests.checkCommand</tt>
+and
+<tt>net.sourceforge.vrapper.core.tests.cases.VisualModeTests.checkLeavingCommand</tt>.
+
+=== Some Vrapper-unrelated tips ===
+Those have nothing to do with Vrapper, but I found them being good ideas.
+
+Go (Preferences -> Java -> Code Style -> Code Templates -> Code -> Method body)
+and change it to
+<pre>
+// ${todo} Auto-generated method stub
+throw new UnsupportedOperationException("not yet implemented");
+</pre>
+
+Go (Preferences -> General -> Keys)
+and bind 'Rerun JUnit Test' to some key combination.
+You will find yourself hitting that key combo a lot.
+
+== Doing some actual work ==
+=== Tests ===
+It's always a good idea to start with a test. Vrapper have some nice utilities
+for testing - we can run our tests in seconds, without need to actually start
+a new Eclipse instance with freshly modified Vrapper. This speeds up development a lot.
+
+Let's suppose you want to add new normal mode command. Open the
+[https://sourceforge.net/apps/trac/vrapper/browser/trunk/net.sourceforge.vrapper.core.tests/src/net/sourceforge/vrapper/core/tests/cases/NormalModeTests.java NormalModeTests.java]
+file.
+
+Add new test case
+<pre>
+    @Test
+    public void testFooCommand() {
+        checkCommand(new FooCommand(new BarMotion("baz")),
+                "This is ",'w',"ay too cool!",
+                "This is ",'m',"assively cool!");
+    }
+</pre>
+
+Code reads as follows:
+The editor contains text:
+This is '''w'''ay too cool!
+
+with the cursor is on the letter '''w'''.
+We call command <tt>new FooCommand(new BarMotion("baz"))</tt>.
+When it's done, editor contains:
+This is '''m'''assively cool!
+
+with the cursor on the letter '''<tt>m</tt>'''.
+
+Instead of crating command in your test
+you can specify key sequence that can yield your command using <tt>forKeySeq</tt>
+method. Above check can be rewritten as:
+
+<pre>
+        checkCommand(forKeySeq("<C-S-f>oobaz<CR>"),
+                "This is ",'w',"ay too cool!",
+                "This is ",'m',"assively cool!");
+</pre>
+
+One specifies key sequence using the same syntax as you use in Vim's <tt>:map</tt>.
+
+Those tests are very easy to write, especially when you run Vim and Eclipse
+side by side when doing so.
+
+== Eating your own dogfood ==
+Obviously, you want to use your new shiny feature as soon as possible :-)
+
+Go for <tt>File -> Export -> Deployable fragments and plug-ins</tt>,
+select stuff you want to use and your Eclipse installation in <tt>Destination -> Directory</tt>
+
+If you added new features (or new features appeared since last release) you man need to export
+them as well. <tt>File -> Export -> Deployable features</tt>.
+
+You have to restart Eclipse for new version of Vrapper to kick in.
+
+
+
+{{TracNotice|{{PAGENAME}}}}
