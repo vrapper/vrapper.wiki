@@ -1,0 +1,58 @@
+
+== How to release a new version of Vrapper ==
+This page documents the steps I have to take to release a new version of Vrapper.  This is more of a reminder for myself, I don't expect these steps to be useful for anyone else.  You need admin rights to perform most of these steps anyway.
+
+{| border=1 class="simple"
+! '''Stable Projects Needed'''     
+! '''Unstable Projects Needed'''   
+|- 
+|   net.sourceforge.vrapper.core    
+|   net.sourceforge.vrapper.core    
+|- 
+|   net.sourceforge.vrapper.eclipse 
+|   net.sourceforge.vrapper.eclipse 
+|- 
+|   vrapper-stable-feature          
+|   vrapper-unstable-feature        
+|- 
+|   vrapper-stable-update-site      
+|   vrapper-unstable-update-site    
+|}
+
+
+'''Stable version numbers are even (0.<even>.0)'''<br>
+'''Unstable version numbers are odd (0.<odd>.yyyymmdd)'''
+
+
+#Last call for changes on mailing list
+#Run unit tests one last time
+#Update the version number in each feature/plugin file
+##plugin.xml in net.sourceforge.vrapper.eclipse
+##feature.xml in vrapper-feature, cdt.feature, jdt.feature, surround.feature, surround.eclipse
+##MANIFEST.MF in vrapper.core, surround.core
+##or, just search and replace for all instances of the old version number
+#Update site.xml for update site
+##Remove the old feature version
+##Add the new feature version
+#Deploy each plugin to the update site
+##Open site.xml and click the "Build All" button in upper-right
+##May need to refresh (F5) for new files to appear
+##Upload jars to update site
+##Do a test install/upgrade
+#(if '''stable''' release) Create a branch/tag on the <tt>GitHub</tt> repository
+#(if '''stable''' release) Copy <tt>GitHub</tt> project over to <tt>SourceForge</tt> Git project
+#(if '''stable''' release) Update the direct download zip file on <tt>SourceForge</tt> site
+##Download previous zip file
+##Replace jar files
+##Update Release Notes
+##Create a new directory for the new version
+##Upload new zip file
+#(if '''stable''' release) Announce new version
+##Announce the new release on the Vrapper project website http://vrapper.sourceforge.net/home/
+##Update project on freecode.com http://freecode.com/projects/vrapper.
+##Update project on Eclipse Marketplace http://marketplace.eclipse.org/content/vrapper
+##Update documentation to describe new features
+
+
+
+{{TracNotice|{{PAGENAME}}}}
