@@ -2,3 +2,4 @@
 * [[Important Classes]]
 * [[Projects in the Code]]
 * [[Getting Started]]
+* [[Prepare for a new Release]]
