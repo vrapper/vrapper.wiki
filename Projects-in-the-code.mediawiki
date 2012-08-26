@@ -1,5 +1,3 @@
-== What are all these Eclipse Projects in the code? ==
-
 When you checkout the code from our <tt>GitHub</tt> repository you'll get a list of folders.  They are:
 <pre>
 misc/
