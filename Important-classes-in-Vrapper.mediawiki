@@ -46,11 +46,10 @@ The following classes are all available through an instance of the <tt>EditorAda
 : Provides access to the information area at the bottom of Eclipse.  This is used for info messages, error messages, current mode display, etc.
 
 ;'''RegisterManager'''
-: Stores all register contents (like <tt>'<a-z></tt>).  Some registers are set by operations, such as last edit, last insertion, and last search.  This class also tracks a couple other "last" operations not associated with registers; such as last substitution, last selection, and last find motion.
+: Stores all register contents (like '&lt;a-z&gt;).  Some registers are set by operations, such as last edit, last insertion, and last search.  This class also tracks a couple other "last" operations not associated with registers; such as last substitution, last selection, and last find motion.
 
 ;'''TextContent'''
-: The <tt>EditorAdaptor</tt> also provides access to two important methods, <tt>getModelContent()</tt> and <tt>getViewContent()</tt>.  ModelContent is essentially the contents of the file
-: all lines, all text, numbers of lines, numbers of characters, etc.  This is the "real" file content.  The ViewContent is similar but it contains information based on how the file is currently displayed.  For example, If any folding is active the ViewContent won't include those lines.  You typically want to use ModelContent unless you have a specific need to access the lines as the user currently sees them.
+: The <tt>EditorAdaptor</tt> also provides access to two important methods, <tt>getModelContent()</tt> and <tt>getViewContent()</tt>.  ModelContent is essentially the contents of the file: all lines, all text, numbers of lines, numbers of characters, etc.  This is the "real" file content.  The ViewContent is similar but it contains information based on how the file is currently displayed.  For example, If any folding is active the ViewContent won't include those lines.  You typically want to use ModelContent unless you have a specific need to access the lines as the user currently sees them.
 
 == Eclipse Specific ==
 The following classes are in the <tt>net.sourceforge.vrapper.eclipse</tt> project.
