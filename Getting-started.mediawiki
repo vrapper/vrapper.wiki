@@ -24,7 +24,7 @@ everything inside these parentheses ('gUip'), execute JDT's rename refactoring (
 
 ==== How commands are composed? 'de' - a case study ====
 There are few commands that just do one thing.
-Usually command is composed, for example 'de' command ("delete to the end of line")
+Usually command is composed, for example 'de' command ("delete to the end of a word")
 is an instance of <tt>TextOperationOnTextObjectCommand</tt> that executes text operation (<tt>DeleteOperation</tt>)
 on text object that can be described as "from the cursor to where 'e' motion would take us".
 This is <tt>MotionTextObject</tt> that encomposes <tt>MoveWordEndRight</tt> motion.
