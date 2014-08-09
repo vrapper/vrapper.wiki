@@ -1,6 +1,6 @@
 When you first start with Vrapper, you probably have in mind some defect to fix or new feature to implement.  That's all well and good, but how do you know where in the code that fix or feature belongs?  The [[Projects in the code| Projects]] page tells you which project to focus on, but not which classes.  Here is a random list of classes which I typically start with when trying to trace through the code.
 
-While in Eclipse, I find the Ctrl+Shift+T (Open Type) key combo to be extremely useful.  This brings up a dialog where you can just type in the name of a class and it will open that file for you.  Since I use this feature so extensively, I haven't memorized the locations of these classes.  These names are unique though so you can't get them confused with a different class.  Most of the classes below are in the <tt>net.sourceforge.vrapper.core/</tt> proejct.
+While in Eclipse, I find the Ctrl+Shift+T (Open Type) key combo to be extremely useful.  This brings up a dialog where you can just type in the name of a class and it will open that file for you.  Since I use this feature so extensively, I haven't memorized the locations of these classes.  These names are unique though so you can't get them confused with a different class.  Most of the classes below are in the <tt>net.sourceforge.vrapper.core/</tt> project.
 
 == Modes ==
 
