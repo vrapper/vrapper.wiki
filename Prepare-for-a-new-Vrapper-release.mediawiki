@@ -50,6 +50,7 @@ This page documents the steps I have to take to release a new version of Vrapper
 ###vrapper/eclipse/features
 ###vrapper/eclipse/plugins
 ##Add the features/ and plugins/ contents from the update site
+##Upload dropin zip file into same directory as direct download zip file from previous step.
 #(if '''stable''' release) Announce new version
 ##Announce the new release on the Vrapper project website [http://vrapper.sourceforge.net/home/]
 ##Update project on Eclipse Marketplace [http://marketplace.eclipse.org/content/vrapper]
