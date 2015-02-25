@@ -77,5 +77,3 @@ This page describes the steps necessary for setting up your own environment for 
 
 20. You can now play with the code and test your changes!
 
-
-{{TracNotice|{{PAGENAME}}}}
