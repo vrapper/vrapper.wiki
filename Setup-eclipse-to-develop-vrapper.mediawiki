@@ -5,7 +5,7 @@ This page describes the steps necessary for setting up your own environment for 
 
 1. Download 'Eclipse for RCP and RAP Developers' from http://eclipse.org/.  This version of Eclipse contains the RCP libraries for plugin development and the eGit plugin we'll be using to connect to GitHub.
 
-![](http://vrapper.sourceforge.net/img/setupEnv/01.png)
+![x](http://vrapper.sourceforge.net/img/setupEnv/01.png)
 
 2. Extract Eclipse wherever you want, launch Eclipse.
 
