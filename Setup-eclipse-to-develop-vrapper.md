@@ -1,4 +1,4 @@
-'''THIS PAGE NEEDS TO BE UPDATED''' (plus I need to fix the images)
+## THIS PAGE NEEDS TO BE UPDATED
 
 This page describes the steps necessary for setting up your own environment for Vrapper development.  It assumes you already have a GitHub account and that you've forked the Vrapper repository.  Also, I'm not going to describe how to actually push code to GitHub.  This is partially because there are plenty of tutorials online for doing this but also because I don't really know the right way to do it and I don't think I've been using eGit correctly.  I'd rather not explain my ignorant way of using eGit.
 
@@ -17,11 +17,11 @@ This page describes the steps necessary for setting up your own environment for 
 
     ![](http://vrapper.sourceforge.net/img/setupEnv/03.png)
 
-5. Enter git://github.com/'''&lt;your GitHub username&gt;'''/vrapper in URI.  Host and Repository Path will be automatically filled in.  Click Next.
+5. Enter git://github.com/`&lt;your GitHub username&gt;`/vrapper in URI.  Host and Repository Path will be automatically filled in.  Click Next.
 
-    ![](http://vrapper.sourceforge.net/img/setupEnv/06.pnga)
+    ![](http://vrapper.sourceforge.net/img/setupEnv/06.png)
 
-6. Make sure 'master' branch is selected and click Finish.  This will checkout the code to '''&lt;your user home&gt;'''/git/vrapper/.  If you don't want the code stored in that directory, click Next rather than Finish to change it.
+6. Make sure 'master' branch is selected and click Finish.  This will checkout the code to `&lt;your user home&gt;`/git/vrapper/.  If you don't want the code stored in that directory, click Next rather than Finish to change it.
 
     ![](http://vrapper.sourceforge.net/img/setupEnv/07.png)
 
