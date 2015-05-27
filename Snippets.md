@@ -18,3 +18,12 @@ eclipseaction gototest org.moreunit.core.commands.jumpCommand
 nnoremap gt :gototest<cr>
 ```
 
+### Key Bindings (Windows -> Preferences -> General -> Keys
+
+#### Navigate Actions
+* Default Binding: Ctrl+Shift+T
+* Action: Open Type
+* Suggested Rebinding: Ctrl+P
+* Details: Mimics [CtrlP](https://github.com/kien/ctrlp.vim) plugin for Vim (at least, in a Java-centric way)
+
+
