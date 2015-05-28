@@ -10,3 +10,5 @@ Internal Notes:
 * [[Prepare for a new Vrapper Release]]
 * [[Names of things]]
 
+For Users:
+* [[Snippets]]
