@@ -77,4 +77,6 @@ This page describes the steps necessary for setting up your own environment for 
 
     ![](http://vrapper.sourceforge.net/img/setupEnv/19.png)
 
-20. You can now play with the code and test your changes!
+21. You can now play with the code and test your changes!
+
+22. If you have a feature you want to contribute back to the community, send us a pull request (Google for how to do this if you don't know what it means).
