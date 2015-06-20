@@ -10,7 +10,7 @@ Here are some various snippets that exhibit useful functionality. Please feel fr
 Exposes a "gototest" eclipseaction that allows to bind the functionality of switching from a class to its' unit test (e.g. from src/main/java/AwesomeBox.java to /src/test/java/AwesomeBoxTest.java) and back again.
 
 #### Requirements:
-* Eclipse plugin [MoreUnit](moreunit.sourceforge.net)
+* Eclipse plugin [MoreUnit](http://moreunit.sourceforge.net)
 
 #### .vrapperrc:
 ```vimL
