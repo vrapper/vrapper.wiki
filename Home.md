@@ -12,3 +12,4 @@ Internal Notes:
 
 For Users:
 * [[Snippets]]
+* [[Adding key bindings to commands]]
