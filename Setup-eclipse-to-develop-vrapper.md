@@ -47,7 +47,7 @@ This page describes the steps necessary for setting up your own environment for 
 
     ![](http://vrapper.sourceforge.net/img/setupEnv/12.png)
 
-13. There are still errors in <tt>net.sourceforge.vrapper.core.tests</tt>.  This is because we're missing Mockito.  Download <tt>mockito-all-1.9.0.jar</tt> from http://code.google.com/p/mockito/.
+13. There are still errors in <tt>net.sourceforge.vrapper.core.tests</tt>.  This is because we're missing Mockito. Download a 1.x version of Mockito (e.g. <tt>mockito-all-1.9.5.jar</tt>) from http://mockito.org/.  Vrapper is known to work with version 1.9.5.  Alternatively, a version is available in Vrapper's <tt>lib/</tt> directory.
 
 14. Go to Preferences -> Java -> Build Path -> User Libraries.  Click "New..." and enter "Mockito".  Select Mockito and click "Add JARs...".  Select the mockito jar file you just downloaded.
 
