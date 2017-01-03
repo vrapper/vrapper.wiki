@@ -37,9 +37,9 @@ This page documents the steps I have to take to release a new version of Vrapper
 ##May need to refresh (F5) for new files to appear
 ##Upload jars to update site
 ##Do a test install/upgrade
-#(if '''stable''' release) Create a branch/tag on the <tt>GitHub</tt> repository
 #(if '''stable''' release) Copy <tt>GitHub</tt> project over to <tt>SourceForge</tt> Git project
 #(if '''stable''' release) Update the direct download zip file on <tt>SourceForge</tt> site
+#(if '''stable''' release) Create a release from <tt>GitHub</tt> and include direct download zip
 ##Download previous zip file
 ##Replace jar files
 ##Update Release Notes
