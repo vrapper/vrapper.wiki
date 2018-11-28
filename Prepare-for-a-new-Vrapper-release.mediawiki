@@ -46,7 +46,7 @@ This page documents the steps I have to take to release a new version of Vrapper
 ##Update Release Notes in zip
 ##Create a new directory for the new version on <tt>SourceForge</tt>
 ##Upload new zip file
-#(if '''stable''' release) Create a release from <tt>GitHub</tt> and include direct download zip
+#(if '''stable''' release) Create a Release on <tt>GitHub</tt> and include direct download zip
 #(if '''stable''' release) Create a dropin zip file on <tt>SourceForge</tt> site
 ##Create a zip file with the following directories:
 ###<tt>vrapper/eclipse/features</tt>
