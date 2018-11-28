@@ -22,38 +22,44 @@ This page documents the steps I have to take to release a new version of Vrapper
 '''Unstable version numbers are odd (0.&lt;odd&gt;.yyyymmdd)'''
 
 
-#Last call for changes on mailing list
 #Run unit tests one last time
 #Update the version number in each feature/plugin file
-##plugin.xml in net.sourceforge.vrapper.eclipse
-##feature.xml in vrapper-feature, cdt.feature, jdt.feature, surround.feature, surround.eclipse
-##MANIFEST.MF in vrapper.core, surround.core
-##or, just search and replace for all instances of the old version number
-#Update site.xml for update site
-##Remove the old feature version
-##Add the new feature version
-#Deploy each plugin to the update site
-##Open site.xml and click the "Build All" button in upper-right
-##May need to refresh (F5) for new files to appear
-##Upload jars to update site
-##Do a test install/upgrade
+##If stable release, close <tt>unstable</tt> projects; if unstable release, close <tt>stable</tt> projects
+##Close <tt>website</tt> project to prevent changing news or documentation
+##Do a global search and replace for the old version number with the new version number
+###(This will affect all <tt>feature.xml</tt>, <tt>MANIFEST.MF</tt>, and <tt>site.xml</tt> files)
+#Deploy to the update site
+##Open <tt>site.xml</tt> and click the "Build All" button in upper-right
+###May need to refresh (F5) for new files to appear
+##Upload all files in <tt>vrapper-[stable|unstable]-update-site/</tt> to the update site
+##Do a test install/upgrade locally
+#(if '''stable''' release) Also deploy jars to vrapper.github.io update site
 #(if '''stable''' release) Copy <tt>GitHub</tt> project over to <tt>SourceForge</tt> Git project
+##Clone <tt>sourceforge</tt> Git project
+##Delete all files and directories (except all hidden files like <tt>.git/</tt>!)
+##Copy all files and directories (except hidden files!) from <tt>github</tt> project to <tt>sourceforge</tt> project
+###I just use a GUI file explorer to drag all files over (to exclude hidden files)
+##Commit all changes in <tt>sourceforge</tt> project
 #(if '''stable''' release) Update the direct download zip file on <tt>SourceForge</tt> site
-##Download previous zip file
-##Replace jar files
-##Update Release Notes
-##Create a new directory for the new version
+##Download previous zip file and rename it to new version number
+##Replace jar files in zip
+##Update Release Notes in zip
+##Create a new directory for the new version on <tt>SourceForge</tt>
 ##Upload new zip file
 #(if '''stable''' release) Create a release from <tt>GitHub</tt> and include direct download zip
 #(if '''stable''' release) Create a dropin zip file on <tt>SourceForge</tt> site
 ##Create a zip file with the following directories:
-###vrapper/eclipse/features
-###vrapper/eclipse/plugins
-##Add the features/ and plugins/ contents from the update site
+###<tt>vrapper/eclipse/features</tt>
+###<tt>vrapper/eclipse/plugins</tt>
+##Add the <tt>features/</tt> and <tt>plugins/</tt> contents from the update site
 ##Upload dropin zip file into same directory as direct download zip file from previous step.
 #(if '''stable''' release) Announce new version
-##Announce the new release on the Vrapper project website [http://vrapper.sourceforge.net/home/]
-##Update project on Eclipse Marketplace [http://marketplace.eclipse.org/content/vrapper]
+##Announce the new release on the Vrapper project website
+###[http://vrapper.sourceforge.net/home/]
+##Announce the new release on the SourceForge project's News page
+###[https://sourceforge.net/p/vrapper/news/]
+##Update project on Eclipse Marketplace
+###[http://marketplace.eclipse.org/content/vrapper]
 ##Update documentation to describe new features
 
 
