@@ -62,6 +62,3 @@ This page documents the steps I have to take to release a new version of Vrapper
 ###[http://marketplace.eclipse.org/content/vrapper]
 ##Update documentation to describe new features
 
-
-
-{{TracNotice|{{PAGENAME}}}}
